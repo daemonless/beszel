@@ -18,12 +18,30 @@ Lightweight server monitoring hub with historical data, container stats, and ale
 | **Source** | [https://github.com/henrygd/beszel](https://github.com/henrygd/beszel) |
 | **Website** | [https://beszel.dev](https://beszel.dev) |
 
-## Version Tags
-| Tag | Description | Best For |
-| :--- | :--- | :--- |
-| `latest` | **Upstream Binary**. Built from official release. | Most users — recommended. |
+## First start and data
+
+Open `http://<host>:8090` to create the initial admin account. Persistent
+PocketBase SQLite data, the generated SSH key (`id_ed25519`), and backups
+live in `/config/beszel_data`.
+
+## Connecting FreeBSD hosts
+
+Install `beszel-agent` natively on each FreeBSD host
+(`beszel-agent_freebsd_amd64.tar.gz` or `beszel-agent_freebsd_arm64.tar.gz`
+from upstream releases) so the agent has direct access to host CPU, ZFS,
+disk, temperature, and container metrics, then add the system in the hub
+UI.
+
+## CLI subcommands
+
+Run Beszel/PocketBase CLI commands as `bsd` in `/config`, for example:
+
+```sh
+podman exec beszel beszel superuser upsert admin@example.com <password>
+```
 
 ## Prerequisites
+
 Before deploying, ensure your host environment is ready. See the [Quick Start Guide](https://daemonless.io/guides/quick-start) for host setup instructions.
 
 ## Deployment
@@ -117,6 +135,14 @@ Save the files above, then run `appjail-director up`.
 >
 > To avoid exposing ports, just remove the `expose` option in your `appjail-director.yml` or from your command-line arguments.
 
+### Fjord
+
+Install and manage **Beszel** on FreeBSD with [fjord](https://fjord.daemonless.io):
+
+```bash
+fjord install beszel
+```
+
 ### Bastille
 
 > [!WARNING]
@@ -171,28 +197,10 @@ Open `http://<server>:8090` from another machine (the server's own browser can't
 |------|----------|-------------|
 | `8090` | TCP | Web UI and agent WebSocket API |
 
-## First start and data
-
-Open `http://<host>:8090` to create the initial admin account. Persistent
-PocketBase SQLite data, the generated SSH key (`id_ed25519`), and backups
-live in `/config/beszel_data`.
-
-## Connecting FreeBSD hosts
-
-Install `beszel-agent` natively on each FreeBSD host
-(`beszel-agent_freebsd_amd64.tar.gz` or `beszel-agent_freebsd_arm64.tar.gz`
-from upstream releases) so the agent has direct access to host CPU, ZFS,
-disk, temperature, and container metrics, then add the system in the hub
-UI.
-
-## CLI subcommands
-
-Run Beszel/PocketBase CLI commands as `bsd` in `/config`, for example:
-
-```sh
-podman exec beszel beszel superuser upsert admin@example.com <password>
-```
-
+## Version Tags
+| Tag | Description | Best For |
+| :--- | :--- | :--- |
+| `latest` | **Upstream Binary**. Built from official release. | Most users — recommended. |
 
 **Architectures:** amd64
 **User:** `bsd` (UID/GID via PUID/PGID, defaults to 1000:1000)
